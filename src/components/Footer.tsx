@@ -103,7 +103,7 @@ function FooterGetStartedBtn() {
           transition: "opacity 0.3s ease",
         }}
       />
-      <span className="relative z-10 text-white text-sm font-bold tracking-wide whitespace-nowrap">Get Started</span>
+      <span className="relative z-10 text-white text-sm font-bold tracking-wide whitespace-nowrap">Get a Quote</span>
     </a>
   );
 }

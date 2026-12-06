@@ -6,7 +6,7 @@ import { QUOTE } from "@/lib/constants";
 
 /*
   Site-wide "Get a quote" modal. Any link whose href is exactly "#quote"
-  (QUOTE_HREF) opens it — Navbar / Hero / Footer "Get Started", Collaborate,
+  (QUOTE_HREF) opens it — Navbar / Hero / Footer "Get a Quote", Collaborate,
   service pages, etc. Visiting /#quote (or the old /contact, which redirects
   there via next.config.ts) opens it on load.
 

@@ -8,7 +8,7 @@ export const SITE = {
   name: "SQ Productions",
   tagline: "Turning Video into Vibrant Conversations.",
   subtagline: "Friendly video wizards crafting commercials, corporate videos, and social ads that get results.",
-  ctaPrimary: "Get Started",
+  ctaPrimary: "Get a Quote",
   ctaShowreel: "PLAY SHOWREEL",
   showreelVideo: "/videos/showreel.mp4",
   heroBg: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/Siteimages/banner-hq.webp", // 140KB WebP of banner.png (4.6MB) — original kept on R2
