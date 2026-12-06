@@ -136,18 +136,30 @@ export default function QuoteModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[9995] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-[9995] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y"
           onMouseDown={(e) => e.target === e.currentTarget && close()}
           role="dialog"
           aria-modal="true"
           aria-labelledby="quote-title"
         >
+          {/* Mobile close button — pinned to the screen so it stays visible while
+              the form scrolls. Sits on the overlay (no transform), so fixed works. */}
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="sm:hidden fixed top-5 right-5 z-[1] w-10 h-10 rounded-full bg-white text-black shadow-[0_2px_12px_rgba(0,0,0,0.25)] flex items-center justify-center"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d="M1 1l12 12M13 1L1 13" />
+            </svg>
+          </button>
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="relative w-full max-w-[1000px] my-auto grid md:grid-cols-[0.82fr_1fr] rounded-2xl overflow-hidden shadow-2xl"
+            className="relative w-full min-w-0 max-w-[1000px] my-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-[0.82fr_1fr] rounded-2xl overflow-hidden shadow-2xl"
           >
             {/* ── Left brand panel ── */}
             <div className="relative hidden md:flex flex-col justify-between overflow-hidden p-10 text-white bg-[radial-gradient(120%_90%_at_100%_0%,#2a1606_0%,#0d0d0d_55%,#0a0a0a_100%)]">
@@ -182,12 +194,12 @@ export default function QuoteModal() {
             </div>
 
             {/* ── Right form panel ── */}
-            <div className="relative bg-white text-black p-6 sm:p-10">
+            <div className="relative min-w-0 bg-white text-black p-6 sm:p-10">
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-[#f2f2f2] flex items-center justify-center hover:bg-[#e6e6e6] transition-colors"
+                className="hidden sm:flex absolute top-6 right-6 w-10 h-10 rounded-full bg-[#f2f2f2] items-center justify-center hover:bg-[#e6e6e6] transition-colors"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                   <path d="M1 1l12 12M13 1L1 13" />
@@ -266,12 +278,12 @@ export default function QuoteModal() {
                     {status === "error" ? (
                       <p className="text-[13px] text-red-600" role="alert">
                         {errorMsg} Please email us at{" "}
-                        <a href={`mailto:${QUOTE.recipientEmail}`} className="underline">{QUOTE.recipientEmail}</a>.
+                        <a href={`mailto:${QUOTE.recipientEmail}`} className="underline break-all">{QUOTE.recipientEmail}</a>.
                       </p>
                     ) : (
                       <p className="text-[12px] text-[#999]">
                         Prefer email? Write to{" "}
-                        <a href={`mailto:${QUOTE.recipientEmail}`} className="underline hover:text-black">{QUOTE.recipientEmail}</a>
+                        <a href={`mailto:${QUOTE.recipientEmail}`} className="underline break-all hover:text-black">{QUOTE.recipientEmail}</a>
                       </p>
                     )}
                   </form>
