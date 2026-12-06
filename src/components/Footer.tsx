@@ -80,8 +80,8 @@ function FooterGetStartedBtn() {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <Link
-      href="/contact"
+    <a
+      href="#quote"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="relative flex sm:inline-flex items-center justify-center overflow-hidden rounded-full w-full sm:w-auto"
@@ -104,7 +104,7 @@ function FooterGetStartedBtn() {
         }}
       />
       <span className="relative z-10 text-white text-sm font-bold tracking-wide whitespace-nowrap">Get Started</span>
-    </Link>
+    </a>
   );
 }
 

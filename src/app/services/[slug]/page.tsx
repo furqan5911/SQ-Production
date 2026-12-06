@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { SERVICE_ALBUM_CARDS } from "@/lib/constants";
 
@@ -114,12 +113,12 @@ export default async function ServiceSlugPage({ params }: Props) {
 
         {/* ── CTA ── */}
         <div className="pb-20 text-center">
-          <Link
-            href="/contact"
+          <a
+            href="#quote"
             className="inline-block bg-[#f87800] text-black font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 rounded-full hover:bg-orange-400 transition-colors"
           >
             Get in Touch
-          </Link>
+          </a>
         </div>
       </div>
     </PageShell>

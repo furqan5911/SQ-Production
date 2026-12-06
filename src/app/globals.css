@@ -50,11 +50,6 @@ body {
   box-sizing: border-box;
 }
 
-.custom-cursor-active,
-.custom-cursor-active * {
-  cursor: none !important;
-}
-
 /* Native browser fullscreen on a <video> keeps whatever object-fit the
    component set (usually `cover`), which stretches/crops vertical 9:16
    clips to fill a landscape screen. Force `contain` in fullscreen so

@@ -6,6 +6,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import ChatBubble from "@/components/ChatBubble";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import CursorTrail from "@/components/CursorTrail";
+import QuoteModal from "@/components/QuoteModal";
 import AmbientGlow from "@/components/AmbientGlow";
 import { SITE_URL } from "@/lib/constants";
 
@@ -67,6 +68,7 @@ export default function RootLayout({
         </div>
         <ChatBubble />
         <WhatsAppButton />
+        <QuoteModal />
         <CursorTrail />
       </body>
     </html>

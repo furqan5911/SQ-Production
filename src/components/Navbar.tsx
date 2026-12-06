@@ -72,12 +72,12 @@ export default function Navbar() {
             ease: "easeInOut",
           }}
         >
-          <Link
-            href="/contact#book"
+          <a
+            href="#quote"
             className="inline-flex items-center gap-2 bg-white text-black text-[15px] font-bold px-5 py-1.5 rounded-full hover:bg-[#f87800] hover:text-black transition-colors duration-200"
           >
             {SITE.ctaPrimary}
-          </Link>
+          </a>
         </motion.div>
 
         {/* Hamburger */}
@@ -135,13 +135,13 @@ export default function Navbar() {
                   ease: "easeInOut",
                 }}
               >
-                <Link
-                  href="/contact#book"
+                <a
+                  href="#quote"
                   onClick={() => setMenuOpen(false)}
                   className="block mt-2 bg-white text-black text-sm font-bold px-5 py-2.5 rounded-full text-center hover:bg-[#f87800] transition-colors duration-200"
                 >
                   {SITE.ctaPrimary}
-                </Link>
+                </a>
               </motion.div>
             </nav>
           </motion.div>

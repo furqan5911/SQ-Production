@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { SITE } from "@/lib/constants";
 import ScrollIndicator from "@/components/ScrollIndicator";
@@ -75,8 +74,8 @@ export default function Hero() {
           className="flex items-center justify-center"
         >
           {/* Outer glass pill */}
-          <Link
-            href="/contact#book"
+          <a
+            href="#quote"
             className="shrink-0 inline-flex items-center overflow-hidden"
             style={{
               height: 60,
@@ -158,7 +157,7 @@ export default function Hero() {
                 {SITE.ctaPrimary}
               </span>
             </div>
-          </Link>
+          </a>
         </motion.div>
       </motion.div>
 

@@ -2,145 +2,121 @@
 
 import { useEffect, useRef } from "react";
 
-const TRAIL_LENGTH = 14;
-const SPAWN_EVERY = 28; // ms between spawned ghosts
-const GHOST_LIFETIME = 480; // ms before a ghost fully fades
-const BASE_SCALE = 1.1;
-const TRAIL_HUE = 30; // orange, matches --accent
+/*
+  Dot + ring cursor follower. The native cursor stays visible; a small dot
+  and a larger ring trail it with different easing (the dot catches up fast,
+  the ring lags behind). Sizes match bukhariassociates.com (32px ring, 5px dot).
+  The dot uses the brand accent (orange); the ring is white with
+  mix-blend-difference so it stays visible on light areas (e.g. the quote form).
+  Desktop / fine-pointer only — on touch devices nothing renders.
+*/
 
-type Ghost = { x: number; y: number; bornAt: number };
-
-const BASE_RADIUS = 8;
-
-function drawCircle(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  scale: number,
-  fillStyle: string
-) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x, y, BASE_RADIUS * scale, 0, Math.PI * 2);
-  ctx.fillStyle = fillStyle;
-  ctx.fill();
-  ctx.restore();
-}
+const DOT_EASE = 0.35;
+const RING_EASE = 0.14;
+const RING_HOVER_SCALE = 1.3;
+const INTERACTIVE = "a, button, [role='button'], input, textarea, select, label, summary";
 
 export default function CursorTrail() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const ghostsRef = useRef<Ghost[]>([]);
-  const posRef = useRef<{ x: number; y: number } | null>(null);
-  const activeRef = useRef(false);
-  const lastSpawnRef = useRef(0);
-  const rafRef = useRef(0);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!dot || !ring) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    const dpr = window.devicePixelRatio || 1;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = { x: 0, y: 0 };
+    const dotPos = { x: 0, y: 0 };
+    const ringPos = { x: 0, y: 0 };
+    let ringScale = 1;
+    let targetScale = 1;
+    let visible = false;
+    let raf = 0;
 
-    function resize() {
-      canvas!.width = window.innerWidth * dpr;
-      canvas!.height = window.innerHeight * dpr;
-      canvas!.style.width = `${window.innerWidth}px`;
-      canvas!.style.height = `${window.innerHeight}px`;
+    function render() {
+      const de = reduced ? 1 : DOT_EASE;
+      const re = reduced ? 1 : RING_EASE;
+      dotPos.x += (mouse.x - dotPos.x) * de;
+      dotPos.y += (mouse.y - dotPos.y) * de;
+      ringPos.x += (mouse.x - ringPos.x) * re;
+      ringPos.y += (mouse.y - ringPos.y) * re;
+      ringScale += (targetScale - ringScale) * 0.2;
+
+      dot!.style.transform = `translate3d(${dotPos.x}px, ${dotPos.y}px, 0) translate(-50%, -50%)`;
+      ring!.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%) scale(${ringScale})`;
+
+      const settled =
+        Math.abs(mouse.x - ringPos.x) < 0.1 &&
+        Math.abs(mouse.y - ringPos.y) < 0.1 &&
+        Math.abs(targetScale - ringScale) < 0.005;
+      // Stop the loop once everything has caught up; mousemove restarts it.
+      raf = settled ? 0 : requestAnimationFrame(render);
     }
-    resize();
-    window.addEventListener("resize", resize);
 
-    function spawn(x: number, y: number) {
-      posRef.current = { x, y };
-      activeRef.current = true;
-      const now = performance.now();
-      if (now - lastSpawnRef.current > SPAWN_EVERY) {
-        lastSpawnRef.current = now;
-        ghostsRef.current.push({ x, y, bornAt: now });
-        if (ghostsRef.current.length > TRAIL_LENGTH) ghostsRef.current.shift();
+    function kick() {
+      if (!raf) raf = requestAnimationFrame(render);
+    }
+
+    function show(on: boolean) {
+      visible = on;
+      dot!.style.opacity = on ? "1" : "0";
+      ring!.style.opacity = on ? "1" : "0";
+    }
+
+    function onMove(e: MouseEvent) {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (!visible) {
+        dotPos.x = ringPos.x = mouse.x;
+        dotPos.y = ringPos.y = mouse.y;
+        show(true);
       }
+      kick();
+    }
+    function onOver(e: MouseEvent) {
+      const t = e.target as Element | null;
+      targetScale = t?.closest?.(INTERACTIVE) ? RING_HOVER_SCALE : 1;
+      kick();
+    }
+    function onDown() {
+      targetScale *= 0.8;
+      kick();
+    }
+    function onUp(e: MouseEvent) {
+      onOver(e);
+    }
+    function onLeave() {
+      show(false);
     }
 
-    function onMouseMove(e: MouseEvent) {
-      spawn(e.clientX, e.clientY);
-    }
-    function onMouseLeave() {
-      activeRef.current = false;
-      posRef.current = null;
-    }
-    function onTouchMove(e: TouchEvent) {
-      const t = e.touches[0];
-      if (t) spawn(t.clientX, t.clientY);
-    }
-    function onTouchEnd() {
-      activeRef.current = false;
-      posRef.current = null;
-    }
-
-    if (isFinePointer) {
-      window.addEventListener("mousemove", onMouseMove);
-      document.documentElement.addEventListener("mouseleave", onMouseLeave);
-      document.body.classList.add("custom-cursor-active");
-    } else {
-      window.addEventListener("touchstart", onTouchMove, { passive: true });
-      window.addEventListener("touchmove", onTouchMove, { passive: true });
-      window.addEventListener("touchend", onTouchEnd);
-      window.addEventListener("touchcancel", onTouchEnd);
-    }
-
-    function loop() {
-      ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
-      ctx!.save();
-      ctx!.scale(dpr, dpr);
-
-      const now = performance.now();
-      ghostsRef.current = ghostsRef.current.filter(
-        (g) => now - g.bornAt < GHOST_LIFETIME
-      );
-
-      ghostsRef.current.forEach((g) => {
-        const age = (now - g.bornAt) / GHOST_LIFETIME;
-        const alpha = 1 - age;
-        const scale = BASE_SCALE * (1 - age * 0.45);
-        drawCircle(
-          ctx!,
-          g.x,
-          g.y,
-          scale,
-          `hsla(${TRAIL_HUE}, 100%, 55%, ${alpha * 0.85})`
-        );
-      });
-
-      if (activeRef.current && posRef.current) {
-        drawCircle(ctx!, posRef.current.x, posRef.current.y, BASE_SCALE, "#ffffff");
-      }
-
-      ctx!.restore();
-      rafRef.current = requestAnimationFrame(loop);
-    }
-    rafRef.current = requestAnimationFrame(loop);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseover", onOver, { passive: true });
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("mouseup", onUp);
+    document.documentElement.addEventListener("mouseleave", onLeave);
 
     return () => {
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMouseMove);
-      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
-      window.removeEventListener("touchstart", onTouchMove);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener("touchcancel", onTouchEnd);
-      cancelAnimationFrame(rafRef.current);
-      document.body.classList.remove("custom-cursor-active");
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseover", onOver);
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mouseup", onUp);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 z-[9999] pointer-events-none"
-      aria-hidden="true"
-    />
+    <div aria-hidden="true" className="hidden [@media(pointer:fine)]:block">
+      <div
+        ref={ringRef}
+        className="fixed top-0 left-0 z-[10000] w-8 h-8 rounded-full border border-white pointer-events-none mix-blend-difference opacity-0 transition-opacity duration-300 will-change-transform"
+      />
+      <div
+        ref={dotRef}
+        className="fixed top-0 left-0 z-[10000] w-[5px] h-[5px] rounded-full bg-accent pointer-events-none opacity-0 transition-opacity duration-300 will-change-transform"
+      />
+    </div>
   );
 }

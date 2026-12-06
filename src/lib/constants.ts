@@ -20,7 +20,6 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "AI Work",  href: "/projects/ai-ads" },
-  { label: "Contact",  href: "/contact" },
 ];
 
 export const BRAND_LOGOS: { name: string; src: string }[] = [
@@ -1549,7 +1548,7 @@ export const STUDIO_GALLERY = {
   subtext:
     "We've got the coolest tech and all the resources to bring your ideas to life. Book a tour and come be a part of the excitement — we're eager to show you around with a smile!",
   ctaLabel: "Book a Tour",
-  ctaHref: "/contact",
+  ctaHref: "#quote",
   slides: [
     { title: "Professional Gears",      image: "/images/portfolio/placeholder.png" },
     { title: "Recording Facility",      image: "/images/portfolio/placeholder.png" },
@@ -1922,7 +1921,28 @@ export const COLLABORATE = {
   heading: ["Got a vision?", "Let's bring it to life on screen."],
   subtext: "From concept to final cut — tell us about your project and let's start creating something great together.",
   ctaLabel: "Let's Collaborate",
-  ctaHref: "/contact",
+  ctaHref: "#quote",
+};
+
+// "Get a quote" modal (src/components/QuoteModal.tsx) — opened by any "#quote" link
+export const QUOTE = {
+  brand: "SQ Productions",
+  pill: "Project Inquiry",
+  headline: ["Let's bring", "your vision", "to the screen."],
+  replyNote: "Replies within 1 business day",
+  eyebrow: "Let's get started",
+  heading: "Get a quote",
+  subtext: "A few details about your project is all we need to begin.",
+  placeholders: {
+    name: "e.g. Alex Morgan",
+    email: "you@example.com",
+    phone: "+92 300 000 0000",
+    message: "Type of video, brand, timeline, budget…",
+  },
+  submitLabel: "Send quote request",
+  successHeading: "Request sent — thank you!",
+  successText: "We've received your project details and will get back to you within 1 business day.",
+  recipientEmail: "teamsq.business@gmail.com",
 };
 
 export const FOOTER = {
@@ -1946,7 +1966,7 @@ export const FOOTER = {
       { label: "About",          href: "/#about" },
       { label: "Services",       href: "/services" },
       { label: "Blogs",          href: "/blogs" },
-      { label: "Contact",        href: "/contact" },
+      { label: "Get a Quote",    href: "#quote" },
     ],
     legal: [
       { label: "Privacy Policy",    href: "#" },

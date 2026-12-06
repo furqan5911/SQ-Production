@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Contact page was replaced by the site-wide "Get a quote" modal.
+  async redirects() {
+    return [{ source: "/contact", destination: "/#quote", permanent: true }];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
