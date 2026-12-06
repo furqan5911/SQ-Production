@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { PROJECTS } from "@/lib/constants";
+import { cardPreviewSrc, previewFallback } from "@/lib/preview";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -143,7 +144,8 @@ function LazyRelatedCard({ item }: { item: (typeof PROJECTS)[0] }) {
           {videoSrc ? (
             <video
               ref={videoRef}
-              src={shouldLoad ? videoSrc : undefined}
+              src={shouldLoad ? cardPreviewSrc(item.slug) : undefined}
+              onError={previewFallback(videoSrc)}
               poster={item.image}
               autoPlay
               muted
@@ -186,6 +188,7 @@ const PREVIEW_LOOP_SECONDS = 3;
 // to the full video with sound and native controls.
 function LazyVideo({
   src,
+  previewSrc,
   poster,
   className,
   videoRef,
@@ -193,6 +196,8 @@ function LazyVideo({
   onWantsLoad,
 }: {
   src: string;
+  // Optional lightweight clip for the muted pre-click loop; click swaps to src.
+  previewSrc?: string;
   poster?: string;
   className?: string;
   videoRef: (el: HTMLVideoElement | null) => void;
@@ -231,6 +236,10 @@ function LazyVideo({
     setActivated(true);
     const v = innerRef.current;
     if (!v) return;
+    // Swap the preview clip for the full-quality original. Done imperatively
+    // (React's src prop stays the preview) so play() runs inside the click
+    // gesture — required for unmuted playback on iOS Safari.
+    if (previewSrc && v.currentSrc !== src) v.src = src;
     v.muted = false;
     v.loop = false;
     v.currentTime = 0;
@@ -243,7 +252,8 @@ function LazyVideo({
         ref={(el) => { innerRef.current = el; videoRef(el); }}
         onPlay={onPlay}
         onTimeUpdate={handleTimeUpdate}
-        src={shouldLoad ? src : undefined}
+        src={shouldLoad ? (previewSrc ?? src) : undefined}
+        onError={previewSrc && !activated ? previewFallback(src) : undefined}
         poster={poster}
         controls={activated}
         autoPlay={shouldLoad}
@@ -408,6 +418,7 @@ export default function ProjectDetailPage() {
                         onPlay={(e) => pauseOtherVideos(e.currentTarget)}
                         onWantsLoad={queueVideoLoad}
                         src={v.src}
+                        previewSrc={(v as { preview?: string }).preview}
                         className="absolute inset-0 w-full h-full object-cover"
                       />
                     </div>

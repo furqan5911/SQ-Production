@@ -11,7 +11,7 @@ export const SITE = {
   ctaPrimary: "Get Started",
   ctaShowreel: "PLAY SHOWREEL",
   showreelVideo: "/videos/showreel.mp4",
-  heroBg: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/Siteimages/banner.png",
+  heroBg: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/Siteimages/banner-hq.webp", // 140KB WebP of banner.png (4.6MB) — original kept on R2
 };
 
 export const NAV_LINKS = [
@@ -796,14 +796,14 @@ export const PROJECTS = [
     noMeta: true,
     gridVideos: true,
     videos: [
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/0418(1).mp4",                label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/1019.mov",                   label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Bang%20bang.mp4",            label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Cera%20Ve%20Ad.mp4",        label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Flora%20Product%20reel.mp4", label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Khasara.mp4",               label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Love%20Horror.mp4",         label: "" },
-      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Members%20Card%20reel%20-%20Glome.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/0418(1).mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/0418.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/1019.mov", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/1019.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Bang%20bang.mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/bang-bang.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Cera%20Ve%20Ad.mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/cera-ve.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Flora%20Product%20reel.mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/flora-product.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Khasara.mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/khasara.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Love%20Horror.mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/love-horror.mp4", label: "" },
+      { src: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/AI%20Ads/Members%20Card%20reel%20-%20Glome.mp4", preview: "https://pub-b15bbd49746c4d96b2482593b2520339.r2.dev/previews/ai-ads/members-card-glome.mp4", label: "" },
     ],
     snaps: [],
     scopeOverview: "",

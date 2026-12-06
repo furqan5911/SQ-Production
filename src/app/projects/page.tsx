@@ -9,6 +9,7 @@ import Marquee from "react-fast-marquee";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { PROJECTS, CLIENT_MARQUEE } from "@/lib/constants";
+import { cardPreviewSrc, previewFallback } from "@/lib/preview";
 import ScrollIndicator from "@/components/ScrollIndicator";
 
 const CATEGORIES = ["All", "AI Ads", "Architecture", "Celebrity & Creator", "Commercial", "Fashion Films", "Music Video", "Podcast", "Product", "Short Films", "Social Media"];
@@ -68,7 +69,8 @@ function LazyProjectCard({ item, i }: { item: (typeof PROJECTS)[0]; i: number })
             {videoSrc ? (
               <video
                 ref={videoRef}
-                src={shouldLoad ? videoSrc : undefined}
+                src={shouldLoad ? cardPreviewSrc(item.slug) : undefined}
+                onError={previewFallback(videoSrc)}
                 poster={item.image}
                 autoPlay
                 muted

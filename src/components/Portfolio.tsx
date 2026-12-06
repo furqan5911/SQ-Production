@@ -5,6 +5,7 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "motion/react";
 import { PROJECTS } from "@/lib/constants";
+import { cardPreviewSrc, previewFallback } from "@/lib/preview";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -42,7 +43,8 @@ function ProjectCard({ item, shouldLoad = true }: { item: (typeof PROJECTS)[0]; 
       {firstVideo ? (
         <video
           ref={videoRef}
-          src={shouldLoad ? firstVideo : undefined}
+          src={shouldLoad ? cardPreviewSrc(item.slug) : undefined}
+          onError={previewFallback(firstVideo)}
           poster={item.image}
           autoPlay
           muted
