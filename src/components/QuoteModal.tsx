@@ -20,7 +20,7 @@ export const QUOTE_HREF = "#quote";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputCls =
-  "w-full rounded-lg bg-[#f2f2f2] border border-transparent px-4 py-3 text-[15px] text-black placeholder:text-[#9a9a9a] outline-none transition-colors focus:bg-white focus:border-accent focus:ring-2 focus:ring-accent/30";
+  "w-full rounded-lg bg-[#f2f2f2] border border-transparent px-4 py-3 text-base md:text-[15px] text-black placeholder:text-[#9a9a9a] outline-none transition-colors focus:bg-white focus:border-accent focus:ring-2 focus:ring-accent/30";
 
 export default function QuoteModal() {
   const [open, setOpen] = useState(false);
@@ -73,9 +73,14 @@ export default function QuoteModal() {
     const html = document.documentElement;
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
+    // Autofocus on desktop only — on phones it pops the keyboard over the form.
+    const focusT = window.matchMedia("(pointer: fine)").matches
+      ? window.setTimeout(() => document.getElementById("quote-name")?.focus(), 80)
+      : 0;
     return () => {
       window.removeEventListener("keydown", onKey);
       html.style.overflow = prev;
+      window.clearTimeout(focusT);
     };
   }, [open, close]);
 
@@ -189,10 +194,10 @@ export default function QuoteModal() {
                 </svg>
               </button>
 
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#8a8a8a] mb-2">
+              <p className="pr-12 text-[11px] font-bold tracking-[0.2em] uppercase text-[#8a8a8a] mb-2">
                 {QUOTE.eyebrow}
               </p>
-              <h2 id="quote-title" className="text-[34px] sm:text-[40px] leading-tight font-semibold tracking-tight mb-2">
+              <h2 id="quote-title" className="pr-12 sm:pr-0 text-[34px] sm:text-[40px] leading-tight font-semibold tracking-tight mb-2">
                 {QUOTE.heading}
               </h2>
 
@@ -216,16 +221,16 @@ export default function QuoteModal() {
               ) : (
                 <>
                   <p className="text-[#777] text-[15px] mb-7">{QUOTE.subtext}</p>
-                  <form onSubmit={onSubmit} className="flex flex-col gap-5">
+                  <form onSubmit={onSubmit} className="flex flex-col gap-4 sm:gap-5">
                     {/* honeypot */}
                     <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" />
 
                     <label className="block">
                       <span className="block text-[13px] font-semibold mb-2">Your name</span>
-                      <input name="name" required autoFocus autoComplete="name" placeholder={QUOTE.placeholders.name} className={inputCls} />
+                      <input id="quote-name" name="name" required autoComplete="name" placeholder={QUOTE.placeholders.name} className={inputCls} />
                     </label>
 
-                    <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
                       <label className="block">
                         <span className="block text-[13px] font-semibold mb-2">Email address</span>
                         <input name="email" type="email" required autoComplete="email" placeholder={QUOTE.placeholders.email} className={inputCls} />
